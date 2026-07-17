@@ -67,3 +67,45 @@ data class DeckWithCards(
     )
     val flashcards: List<Flashcard>
 )
+
+enum class JobStatus { QUEUED, EXTRACTING, TRANSLATING, WRITING, DONE, FAILED, CANCELLED }
+enum class PageStatus { QUEUED, TRANSLATING, DONE, FAILED }
+
+@Entity(tableName = "translation_jobs")
+data class TranslationJob(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val sourceUri: String,
+    val displayName: String,
+    val sourceLanguage: String,
+    val targetLanguage: String,
+    val status: JobStatus,
+    val totalPages: Int = 0,
+    val completedPages: Int = 0,
+    val outputFilePath: String? = null,
+    val errorMessage: String? = null,
+    val retryCount: Int = 0,
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis()
+)
+
+@Entity(
+    tableName = "translation_job_pages",
+    foreignKeys = [
+        ForeignKey(
+            entity = TranslationJob::class,
+            parentColumns = ["id"],
+            childColumns = ["jobId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index(value = ["jobId"])]
+)
+data class TranslationJobPage(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val jobId: Long,
+    val pageNumber: Int,
+    val sourceText: String,
+    val translatedText: String? = null,
+    val status: PageStatus
+)
+

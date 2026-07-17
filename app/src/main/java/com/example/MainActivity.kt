@@ -73,6 +73,9 @@ import com.example.data.model.Deck
 import com.example.data.model.Flashcard
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.viewmodel.StudyViewModel
+import com.example.ui.viewmodel.TranslationViewModel
+import com.example.ui.screens.TranslationApp
+import androidx.compose.animation.Crossfade
 import com.example.ui.components.DiagnosticLogsDialog
 import com.example.core.common.DiagnosticLogger
 import kotlinx.coroutines.Dispatchers
@@ -82,6 +85,7 @@ import java.io.FileOutputStream
 
 class MainActivity : ComponentActivity() {
     private val viewModel: StudyViewModel by viewModels()
+    private val translationViewModel: TranslationViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -105,7 +109,16 @@ class MainActivity : ComponentActivity() {
                                 )
                             )
                     ) {
-                        MainScreen(viewModel)
+                        var showLegacyUi by remember { mutableStateOf(false) }
+                        
+                        if (showLegacyUi) {
+                            MainScreen(viewModel)
+                        } else {
+                            TranslationApp(
+                                viewModel = translationViewModel,
+                                onToggleLegacyUi = { showLegacyUi = true }
+                            )
+                        }
                     }
                 }
             }

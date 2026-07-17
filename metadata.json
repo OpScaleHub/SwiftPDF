@@ -1,6 +1,6 @@
 {
-  "name": "AdaptiveFlow",
-  "description": "An adaptive, icon-driven language flashcard application utilizing Zero-Language UI philosophy and real-time AI Tutor.",
+  "name": "SwiftPDF",
+  "description": "A high-performance PDF Translation application utilizing Gemini Nano and Cloud APIs with resilient background processing.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
